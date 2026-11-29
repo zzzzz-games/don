@@ -7,7 +7,8 @@
 html,body{margin:0;height:100%;background:#fff;color:#000;font-family:system-ui,Arial,sans-serif;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 #hint{position:fixed;top:6%;left:0;right:0;text-align:center;font-size:20px;padding:0 16px}
 #brand{position:fixed;bottom:5%;left:0;right:0;text-align:center;color:#1db954;letter-spacing:4px;font-size:14px}
-#coin{position:fixed;left:0;top:0;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#8dffb0 0%,#1db954 45%,#0b6b2c 100%);color:#0d7a32;font-size:62px;font-weight:900;font-family:Georgia,serif;display:flex;align-items:center;justify-content:center;cursor:pointer;border:0;padding:0;will-change:transform;box-shadow:inset -6px -8px 14px rgba(0,0,0,.35),inset 5px 6px 10px rgba(255,255,255,.55),0 14px 18px rgba(0,0,0,.28);text-shadow:-1px -1px 0 #c8ffd9,1px 1px 0 #075a22,2px 2px 0 #075a22,3px 3px 0 #064d1d,4px 4px 0 #064d1d,5px 6px 6px rgba(0,0,0,.5)}
+#coin{position:fixed;left:0;top:0;width:96px;height:96px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#8dffb0 0%,#1db954 45%,#0b6b2c 100%);color:#0d7a32;font-size:62px;font-weight:900;font-family:Georgia,serif;display:flex;align-items:center;justify-content:center;cursor:pointer;border:0;padding:0;will-change:transform;box-shadow:inset -6px -8px 14px rgba(0,0,0,.35),inset 5px 6px 10px rgba(255,255,255,.55);text-shadow:-1px -1px 0 #c8ffd9,1px 1px 0 #075a22,2px 2px 0 #075a22,3px 3px 0 #064d1d,4px 4px 0 #064d1d,5px 6px 6px rgba(0,0,0,.5)}
+#sh{position:fixed;left:0;top:0;width:78px;height:20px;border-radius:50%;background:rgba(0,0,0,.32);filter:blur(7px);will-change:transform;pointer-events:none}
 #panel{position:fixed;inset:0;background:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px}
 #panel h1{margin:0;font-size:28px;max-width:360px}
 #go{font-size:20px;font-weight:700;padding:14px 32px;border-radius:999px;border:2px solid #1db954;background:#1db954;color:#000;text-decoration:none}
@@ -15,6 +16,7 @@ html,body{margin:0;height:100%;background:#fff;color:#000;font-family:system-ui,
 #back{color:#666;background:none;border:0;font-size:16px;text-decoration:underline;cursor:pointer}
 </style></head><body>
 <div id="hint">Catch it.</div>
+<div id="sh"></div>
 <button id="coin" aria-label="catch">$</button>
 <div id="brand">ZZzzz</div>
 <div id="panel">
@@ -23,23 +25,23 @@ html,body{margin:0;height:100%;background:#fff;color:#000;font-family:system-ui,
   <button id="back">Play again</button>
 </div>
 <script>
-var DONATION_LINK=""; // <-- colle ici le lien de paiement Stripe (https://buy.stripe.com/...). Vide = bouton "Soon" désactivé.
-var coin=document.getElementById("coin"),panel=document.getElementById("panel"),go=document.getElementById("go"),hint=document.getElementById("hint");
-var W=innerWidth,H=innerHeight,S=96,x=W/2,y=H/2,a=Math.random()*6.28,v=2.2,caught=0,run=true,t=0;
+var DONATION_LINK="https://buy.stripe.com/4gMfZi1IEfrU6ju4EGejK02"; // <-- colle ici le lien de paiement Stripe (https://buy.stripe.com/...). Vide = bouton "Soon" désactivé.
+var coin=document.getElementById("coin"),panel=document.getElementById("panel"),go=document.getElementById("go"),hint=document.getElementById("hint"),sh=document.getElementById("sh");
+var W=innerWidth,H=innerHeight,S=96,x=W/2,y=H/2,a=Math.random()*6.28,v=6,caught=0,run=true,t=0;
 addEventListener("resize",function(){W=innerWidth;H=innerHeight});
 if(/^https:\/\//.test(DONATION_LINK)){go.href=DONATION_LINK;go.textContent="Give";go.setAttribute("aria-disabled","false")}
 else{go.removeAttribute("href");go.setAttribute("aria-disabled","true");go.textContent="Soon"}
 function step(){
   if(run){t++;
-    if(t%40==0)a+=(Math.random()-.5)*1.6;
+    if(t%22==0)a+=(Math.random()-.5)*1.6;
     x+=Math.cos(a)*v;y+=Math.sin(a)*v;
     if(x<0){x=0;a=Math.PI-a}if(x>W-S){x=W-S;a=Math.PI-a}
     if(y<60){y=60;a=-a}if(y>H-S-40){y=H-S-40;a=-a}
-    coin.style.transform="translate("+x+"px,"+y+"px)";
+    coin.style.transform="translate("+x+"px,"+y+"px)";sh.style.transform="translate("+(x+9)+"px,"+(y+S-8)+"px)";
   }
   requestAnimationFrame(step)}
-function hit(e){e.preventDefault();caught++;run=false;coin.style.display="none";panel.style.display="flex"}
+function hit(e){e.preventDefault();caught++;run=false;coin.style.display="none";sh.style.display="none";panel.style.display="flex"}
 coin.addEventListener("pointerdown",hit);
-document.getElementById("back").onclick=function(){panel.style.display="none";coin.style.display="flex";v=Math.min(v+1.2,7);run=true};
+document.getElementById("back").onclick=function(){panel.style.display="none";coin.style.display="flex";sh.style.display="block";v=Math.min(v+1.5,13);run=true};
 step();
 </script></body></html>
