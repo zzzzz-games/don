@@ -11,7 +11,11 @@ html,body{margin:0;height:100%;background:#fff;color:#000;font-family:system-ui,
 #cv{display:block;width:112px;height:112px;overflow:visible}
 #sh{position:fixed;left:0;top:0;width:84px;height:16px;border-radius:50%;background:rgba(0,0,0,.13);filter:blur(5px);will-change:transform;pointer-events:none}
 #panel{position:fixed;inset:0;background:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px}
-#panel h1{margin:0;font-size:28px;max-width:360px}
+#panel h1{margin:0;font-size:26px;max-width:360px}
+#win{font-size:56px;font-weight:900;letter-spacing:2px;color:#1db954}
+#after{display:none;flex-direction:column;align-items:center;gap:14px}
+#arrow{font-size:54px;line-height:1;color:#1db954;animation:bob .7s ease-in-out infinite alternate}
+@keyframes bob{from{transform:translateY(-6px)}to{transform:translateY(8px)}}
 #go{font-size:20px;font-weight:700;padding:14px 32px;border-radius:999px;border:2px solid #1db954;background:#1db954;color:#000;text-decoration:none}
 #go[aria-disabled=true]{background:#fff;color:#999;border-color:#bbb;pointer-events:none}
 #back{color:#666;background:none;border:0;font-size:16px;text-decoration:underline;cursor:pointer}
@@ -21,8 +25,10 @@ html,body{margin:0;height:100%;background:#fff;color:#000;font-family:system-ui,
 <button id="coin" aria-label="catch"><svg id="cv" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg"></svg></button>
 <div id="brand">ZZzzz</div>
 <div id="panel">
-  <h1>If you want to give me money, make a transfer here</h1>
-  <a id="go" href="#">Soon</a>
+  <div id="win">YOU WIN!</div>
+  <div id="after"><h1>You won! You can make a donation here</h1>
+  <div id="arrow">&#8595;</div>
+  <a id="go" href="#">Soon</a></div>
   <button id="back">Play again</button>
 </div>
 <script>
@@ -65,7 +71,7 @@ svg.innerHTML=h;
 var b=document.getElementById("d3").getBBox(),dx=100-(b.x+b.width/2),dy=100-(b.y+b.height/2);
 ["d1","d2","d3"].forEach(function(id){var e=document.getElementById(id);e.setAttribute("x",+e.getAttribute("x")+dx);e.setAttribute("y",+e.getAttribute("y")+dy)});
 })();
-var coin=document.getElementById("coin"),panel=document.getElementById("panel"),go=document.getElementById("go"),hint=document.getElementById("hint"),sh=document.getElementById("sh");
+var coin=document.getElementById("coin"),panel=document.getElementById("panel"),go=document.getElementById("go"),hint=document.getElementById("hint"),sh=document.getElementById("sh"),after=document.getElementById("after"),wt=0;
 var W=innerWidth,H=innerHeight,S=112,x=W/2,y=H/2,a=Math.random()*6.28,v=13,caught=0,run=true,t=0,k=1;
 addEventListener("resize",function(){W=innerWidth;H=innerHeight});
 if(/^https:\/\//.test(DONATION_LINK)){go.href=DONATION_LINK;go.textContent="Give";go.setAttribute("aria-disabled","false")}
@@ -79,8 +85,8 @@ function step(){
     coin.style.transform="translate("+x+"px,"+y+"px)";sh.style.transform="translate("+(x+14)+"px,"+(y+S-4)+"px)";
   }
   requestAnimationFrame(step)}
-function hit(e){e.preventDefault();caught++;run=false;coin.style.display="none";sh.style.display="none";panel.style.display="flex"}
+function hit(e){e.preventDefault();caught++;run=false;coin.style.display="none";sh.style.display="none";panel.style.display="flex";after.style.display="none";clearTimeout(wt);wt=setTimeout(function(){after.style.display="flex"},1200)}
 coin.addEventListener("pointerdown",hit);
-document.getElementById("back").onclick=function(){panel.style.display="none";coin.style.display="flex";sh.style.display="block";v=Math.min(v+2,24);run=true};
+document.getElementById("back").onclick=function(){panel.style.display="none";clearTimeout(wt);coin.style.display="flex";sh.style.display="block";v=Math.min(v+2,24);run=true};
 step();
 </script></body></html>
