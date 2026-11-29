@@ -1,7 +1,43 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Soon</title>
-<style>html,body{margin:0;height:100%;background:#fff;color:#111;font-family:system-ui,Arial,sans-serif}
-main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;text-align:center}
-h1{font-size:28px;margin:0}.brand{color:#888;font-size:14px;letter-spacing:2px;text-transform:uppercase}</style></head>
-<body><main><h1>Soon</h1><div class="brand">Tension Studio</div></main></body></html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>ZZzzz</title>
+<style>
+html,body{margin:0;height:100%;background:#000;color:#fff;font-family:system-ui,Arial,sans-serif;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+#hint{position:fixed;top:6%;left:0;right:0;text-align:center;font-size:20px;padding:0 16px}
+#brand{position:fixed;bottom:5%;left:0;right:0;text-align:center;color:#1db954;letter-spacing:4px;font-size:14px}
+#coin{position:fixed;left:0;top:0;width:84px;height:84px;border-radius:50%;background:#1db954;color:#000;font-size:48px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 24px #1db954;will-change:transform;border:0;padding:0}
+#panel{position:fixed;inset:0;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px}
+#panel h1{margin:0;font-size:28px;max-width:360px}
+#go{font-size:20px;font-weight:700;padding:14px 32px;border-radius:999px;border:2px solid #1db954;background:#1db954;color:#000;text-decoration:none}
+#go[aria-disabled=true]{background:#000;color:#777;border-color:#444;pointer-events:none}
+#back{color:#aaa;background:none;border:0;font-size:16px;text-decoration:underline;cursor:pointer}
+</style></head><body>
+<div id="hint">Catch it.</div>
+<button id="coin" aria-label="catch">€</button>
+<div id="brand">ZZzzz</div>
+<div id="panel">
+  <h1>If you want to give me money, make a transfer here</h1>
+  <a id="go" href="#">Soon</a>
+  <button id="back">Play again</button>
+</div>
+<script>
+var DONATION_LINK=""; // <-- colle ici le lien de paiement Stripe (https://buy.stripe.com/...). Vide = bouton "Soon" désactivé.
+var coin=document.getElementById("coin"),panel=document.getElementById("panel"),go=document.getElementById("go"),hint=document.getElementById("hint");
+var W=innerWidth,H=innerHeight,S=84,x=W/2,y=H/2,a=Math.random()*6.28,v=2.2,caught=0,run=true,t=0;
+addEventListener("resize",function(){W=innerWidth;H=innerHeight});
+if(/^https:\/\//.test(DONATION_LINK)){go.href=DONATION_LINK;go.textContent="Give";go.setAttribute("aria-disabled","false")}
+else{go.removeAttribute("href");go.setAttribute("aria-disabled","true");go.textContent="Soon"}
+function step(){
+  if(run){t++;
+    if(t%40==0)a+=(Math.random()-.5)*1.6;
+    x+=Math.cos(a)*v;y+=Math.sin(a)*v;
+    if(x<0){x=0;a=Math.PI-a}if(x>W-S){x=W-S;a=Math.PI-a}
+    if(y<60){y=60;a=-a}if(y>H-S-40){y=H-S-40;a=-a}
+    coin.style.transform="translate("+x+"px,"+y+"px) rotate("+(t*2%360)+"deg)";
+  }
+  requestAnimationFrame(step)}
+function hit(e){e.preventDefault();caught++;run=false;coin.style.display="none";panel.style.display="flex"}
+coin.addEventListener("pointerdown",hit);
+document.getElementById("back").onclick=function(){panel.style.display="none";coin.style.display="flex";v=Math.min(v+1.2,7);run=true};
+step();
+</script></body></html>
