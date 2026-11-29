@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Give me money</title>
+<style>
+html,body{margin:0;height:100%;background:#fff;color:#111;font-family:system-ui,Arial,sans-serif}
+main{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;box-sizing:border-box;text-align:center}
+h1{font-size:26px;margin:0;max-width:360px}
+.row{display:flex;gap:10px}
+a.b{font-size:18px;font-weight:700;padding:14px 22px;border-radius:999px;background:#ffc439;color:#111;text-decoration:none}
+#msg{color:#b00;min-height:1.2em}
+</style></head><body><main>
+<h1>If you want to give me money, make a transfer here</h1>
+<div class="row"><a class="b" data-a="5" href="#">5 €</a><a class="b" data-a="10" href="#">10 €</a><a class="b" data-a="20" href="#">20 €</a></div>
+<a class="b" id="any" href="#">PayPal, any amount</a>
+<div id="msg"></div>
+</main>
+<script>
+var PAYPAL_ME="PLACEHOLDER"; // remplacer par le pseudo PayPal.me
+function go(a){return function(e){e.preventDefault();
+  if(PAYPAL_ME==="PLACEHOLDER"){document.getElementById("msg").textContent="Not open yet.";return;}
+  location.href="https://www.paypal.me/"+encodeURIComponent(PAYPAL_ME)+(a?"/"+a+"EUR":"");};}
+document.querySelectorAll("a[data-a]").forEach(function(x){x.onclick=go(x.dataset.a)});
+document.getElementById("any").onclick=go("");
+</script></body></html>
