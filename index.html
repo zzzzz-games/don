@@ -2,15 +2,15 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>ZZzzz</title>
 <style>
-html,body{margin:0;height:100%;background:#000;color:#fff;font-family:system-ui,Arial,sans-serif;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
+html,body{margin:0;height:100%;background:#fff;color:#000;font-family:system-ui,Arial,sans-serif;overflow:hidden;touch-action:manipulation;-webkit-user-select:none;user-select:none}
 #hint{position:fixed;top:6%;left:0;right:0;text-align:center;font-size:20px;padding:0 16px}
 #brand{position:fixed;bottom:5%;left:0;right:0;text-align:center;color:#1db954;letter-spacing:4px;font-size:14px}
-#coin{position:fixed;left:0;top:0;width:84px;height:84px;border-radius:50%;background:#1db954;color:#000;font-size:48px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 24px #1db954;will-change:transform;border:0;padding:0}
-#panel{position:fixed;inset:0;background:#000;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px}
+#coin{position:fixed;left:0;top:0;width:84px;height:84px;border-radius:50%;background:#1db954;color:#000;font-size:48px;font-weight:800;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 0 18px rgba(29,185,84,.6);will-change:transform;border:0;padding:0}
+#panel{position:fixed;inset:0;background:#fff;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center;padding:24px}
 #panel h1{margin:0;font-size:28px;max-width:360px}
 #go{font-size:20px;font-weight:700;padding:14px 32px;border-radius:999px;border:2px solid #1db954;background:#1db954;color:#000;text-decoration:none}
-#go[aria-disabled=true]{background:#000;color:#777;border-color:#444;pointer-events:none}
-#back{color:#aaa;background:none;border:0;font-size:16px;text-decoration:underline;cursor:pointer}
+#go[aria-disabled=true]{background:#fff;color:#999;border-color:#bbb;pointer-events:none}
+#back{color:#666;background:none;border:0;font-size:16px;text-decoration:underline;cursor:pointer}
 </style></head><body>
 <div id="hint">Catch it.</div>
 <button id="coin" aria-label="catch">€</button>
@@ -33,7 +33,7 @@ function step(){
     x+=Math.cos(a)*v;y+=Math.sin(a)*v;
     if(x<0){x=0;a=Math.PI-a}if(x>W-S){x=W-S;a=Math.PI-a}
     if(y<60){y=60;a=-a}if(y>H-S-40){y=H-S-40;a=-a}
-    coin.style.transform="translate("+x+"px,"+y+"px) rotate("+(t*2%360)+"deg)";
+    coin.style.transform="translate("+x+"px,"+y+"px)";
   }
   requestAnimationFrame(step)}
 function hit(e){e.preventDefault();caught++;run=false;coin.style.display="none";panel.style.display="flex"}
