@@ -85,7 +85,7 @@ function step(){
     coin.style.transform="translate("+x+"px,"+y+"px)";sh.style.transform="translate("+(x+14)+"px,"+(y+S-4)+"px)";
   }
   requestAnimationFrame(step)}
-function hit(e){e.preventDefault();caught++;run=false;coin.style.display="none";sh.style.display="none";panel.style.display="flex";after.style.display="flex"}
+function hit(e){e.preventDefault();caught++;run=false;coin.style.display="none";sh.style.display="none";if(/^https:\/\//.test(DONATION_LINK)){window.location.href=DONATION_LINK;return}panel.style.display="flex";after.style.display="flex"}
 coin.addEventListener("pointerdown",hit);
 document.getElementById("back").onclick=function(){panel.style.display="none";clearTimeout(wt);coin.style.display="flex";sh.style.display="block";v=Math.min(v+2,24);run=true};
 step();
